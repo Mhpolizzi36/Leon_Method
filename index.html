@@ -7,8 +7,26 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="site-header">
+    <h1 class="visually-hidden">
+      The
+      <strong class="highlight">
+      <br class="highlight">
+      Leon <br>
+      Method </strong> LLC
+    </h1>
+  </header>
+
   <main class="page">
-    <h1>Leon Method</h1>
+    <!-- <h1>
+      <span style="font-size: 0.5em;">The</span>
+      <strong class="highlight" style="font-size: 1.5em;">
+        <br class="highlight">
+        Leon <br>
+        Method
+      </strong>
+      <span style="font-size: 0.5em;">LLC</span>
+    </h1> -->
 
     <!-- Widgets -->
       <div class="stats">
@@ -24,43 +42,90 @@
           <p class="stat-label">Expenses</p>
           <p class="stat-value">$0.00</p>
         </div>
+        <span style="font-size: 0.9em; color: #666;">Updated: 11/27/2026</span>
       </div>
 
     <div class="groups">
+      <!-- Notes -->
+      <details open>
+        <summary>Notice</summary>
+        <ul>
+          <li>
+            <span class="name">
+              Hey Em!
+              This will be where I will leave our notes whenever we need to leave anything for us to remember :)
+              <br><br>
+              I left the main files that clients would need access to if you're ever trying to locate the right file. 
+              I will keep the most up to date here so you can open the file and then share directly there.
+              They're all located under the 
+              <a class="inline-link" href="#forms" onclick="document.getElementById('forms').open = true;">Forms</a> 
+              section below.
+              <br><br>
+              The Microsoft Form that is under the 
+              <a class="inline-link" href="#financial" onclick="document.getElementById('financial').open = true;">Financial</a>
+              section is so that you can easily click the form and input any Cash Income, Expense, or Tax Write-off that you're wanting to keep note of for later.
+              <br><br>
+              I still need to gather all the expenses and apply them on here, but I'll do that soon. But for now, 
+              you've earned over $800 within your first month. I know it's slow, but I'm sure it will pick up soon and I'm sure we're to expect
+              more clients in the new year that's just around the corner!
 
-      <section>
-        <h2>Clients</h2>
+              <br><br><br>
+              <span style="font-size: 0.9em; color: red;">Always remember: NEVER share the link to this website!</span>
+
+            </span>
+          </li>
+        </ul>
+      </details>
+
+      <!-- CLIENTS -->
+      <details closed id="clients">
+        <summary>Clients</summary>
         <ul>
           <li><a href="https://app.everfit.io/home/client" target="_blank" rel="noopener">
             <span class="name">Everfit Clients</span><span class="note">>>></span></a>
           </li>
         </ul>
-      </section>
+      </details>
 
-      <section>
-        <h2>New Client Online Form</h2>
-        <a class="qr" target="_blank" rel="noopener">
-          <img src="qr-code.png" alt="QR code for the form" width="200" height="200">
-        </a>
-        <ul>
-          <li><a href="https://form.typeform.com/to/xkO2zbfb" target="_blank" rel="noopener">
-            <span class="name">New Client Online Form</span><span class="note">>>></span></a>
-          </li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Financial</h2>
+      <!-- FINANCIAL -->
+      <details closed id="financial">
+        <summary>Financial</summary>
         <div>
           <iframe title="Quick Transaction Input" width="640px" height="480px" src="https://forms.cloud.microsoft/r/kdYMY0ECeq?embed=true" frameborder="0" marginwidth="0" marginheight="0" style="border: none; max-width:100%; max-height:100vh" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen> </iframe>
         </div>
         <ul>
           <li><a href="https://1drv.ms/x/c/32d30983f7237f8a/IQCFI6fVsyjDRKDeTtbHH_6VARlQcr53EJV59SFRTiWbgc0?e=tKcMyk" target="_blank" rel="noopener">
-            <span class="name">Financial Tracker (Excel)</span><span class="note">Financial Tracker</span></a>
+            <span class="name">Financial Tracker (Excel)</span><span class="note">>>></span></a>
           </li>
         </ul>
-      </section>
+      </details>
 
+      <!-- FORMS -->
+      <details closed id="forms">
+          <summary>Forms</summary>
+          <a class="qr" target="_blank" rel="noopener">
+            <img src="qr-code.png" alt="QR code for the form" width="200" height="200">
+          </a>
+          <ul>
+            <li><a href="https://form.typeform.com/to/xkO2zbfb" target="_blank" rel="noopener">
+              <span class="name">New Client Online Form Link</span><span class="note">>>></span></a>
+            </li>
+
+            <!-- PDFs -->
+            <li><a href="files/New Client Packet.pdf" target="_blank" rel="noopener">
+              <span class="name">New Client Packet</span><span class="note">PDF</span></a>
+            </li>
+
+            <li><a href="files/Payment Agreement & Net Terms.pdf" target="_blank" rel="noopener">
+              <span class="name">Payment Agreement & Net Terms</span><span class="note">PDF</span></a>
+            </li>
+
+            <li><a href="files/The Leon Method LLC-Waiver and Release-Draft011-17-26.pdf" target="_blank" rel="noopener">
+              <span class="name">The Leon Method LLC-Waiver and Release</span><span class="note">PDF</span></a>
+            </li>
+
+          </ul>
+        </details>
 
     </div>
   </main>

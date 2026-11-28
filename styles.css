@@ -9,6 +9,7 @@
   color-scheme: light dark;
   --good: #1b7f3b;
   --bad: #b3261e;
+  --header-h: clamp(7rem, 22vw, 12rem);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,6 +23,23 @@
     --good: #5fd08a;
     --bad: #ff8a80;
   }
+}
+
+/* ---------- Sticky logo header ---------- */
+html {
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  padding: 0.5rem 1rem 8.5rem 1rem;
+  z-index: 20;
+  max-width: auto;
+  margin: 0 auto;
+  height: var(--header-h);
+  background: #FFE7CD url("files/logo.jpg") right/ contain no-repeat;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 }
 
 /* ---------- Summary widgets ---------- */
@@ -171,5 +189,77 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   a {
     transition: none;
+  }
+}
+
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.25rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+details[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+summary:hover {
+  color: var(--accent);
+}
+
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  summary::after {
+    transition: none;
+  }
+}
+
+a.inline-link {
+  display: inline;
+  padding: 0;
+  border-bottom: none;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+a.inline-link:hover {
+  background: none;
+  box-shadow: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
