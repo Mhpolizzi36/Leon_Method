@@ -1,0 +1,128 @@
+/* ---------- Colors (change these to restyle the whole page) ---------- */
+:root {
+  --bg: #f2f4f3;
+  --ink: #1c2826;
+  --muted: #5e6c69;
+  --line: #d3dad8;
+  --hover: #e4eae8;
+  --accent: #17695a;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141b1a;
+    --ink: #e6edeb;
+    --muted: #93a3a0;
+    --line: #2b3735;
+    --hover: #1d2827;
+    --accent: #4fc3a8;
+  }
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+h1 {
+  margin: 0 0 2.5rem;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+/* ---------- Groups ---------- */
+.groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  /* repeat(auto-fit, minmax(17rem, 1fr)); */
+  gap: 2.5rem 3rem;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+a.qr {
+  display: inline-block;
+  padding: 0.5rem;
+  border-bottom: none;
+  background: #fff; /* keeps the white border so it still scans in dark mode */
+}
+
+a.qr img {
+  display: block;
+}
+
+
+/* ---------- Links ---------- */
+a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+a:hover {
+  background: var(--hover);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+a:hover .name {
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a {
+    transition: none;
+  }
+}
