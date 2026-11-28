@@ -7,6 +7,8 @@
   --hover: #e4eae8;
   --accent: #17695a;
   color-scheme: light dark;
+  --good: #1b7f3b;
+  --bad: #b3261e;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,22 +19,12 @@
     --line: #2b3735;
     --hover: #1d2827;
     --accent: #4fc3a8;
-  }
-}
-
-/* ---------- Summary widgets ---------- */
-:root {
-  --good: #1b7f3b;
-  --bad: #b3261e;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
     --good: #5fd08a;
     --bad: #ff8a80;
   }
 }
 
+/* ---------- Summary widgets ---------- */
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
