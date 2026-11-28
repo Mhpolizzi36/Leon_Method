@@ -20,6 +20,61 @@
   }
 }
 
+/* ---------- Summary widgets ---------- */
+:root {
+  --good: #1b7f3b;
+  --bad: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --good: #5fd08a;
+    --bad: #ff8a80;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.stat {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--hover);
+}
+
+.stat-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.stat-value {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.stat-value.positive {
+  color: var(--good);
+}
+
+.stat-value.negative {
+  color: var(--bad);
+}
+
+@media (max-width: 30rem) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Base ---------- */
 * {
   box-sizing: border-box;
